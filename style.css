@@ -42,7 +42,7 @@ button .icon { width: 21px; height: 21px; }
 [data-theme=dark] .Sun { display: block; }
 [data-theme=dark] .brand img { background: #eef3f6; border-radius: 5px; }
 .hero { position: relative; display: grid; align-items: center; min-height: clamp(395px,32vw,500px); }
-.land { position: absolute; inset: 0; background: url("assets/mountains.webp") center / 100% 100% no-repeat; }
+.land { position: absolute; inset: 0; background: url("assets/mountains.webp?v=2") center / 100% 100% no-repeat; }
 [data-theme=dark] .land { filter: invert(1) hue-rotate(173deg); mix-blend-mode: screen; opacity: .75; }
 .intro { position: relative; padding: 52px 0 44px; }
 h1 { font-size: 52px; font-weight: 750; }
@@ -63,7 +63,7 @@ h2 { font-size: 26px; }
 .project { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; background: var(--paper); }
 .project,.actions a { transition: transform .2s, box-shadow .2s; }
 .project:hover { transform: translateY(-4px); box-shadow: 0 9px 26px #0a254014; }
-.art { background: url("assets/projects.webp") 0.45% 34% / 303% auto; aspect-ratio: 2.22; }
+.art { background: url("assets/projects.webp?v=2") 0.45% 34% / 303% auto; aspect-ratio: 2.22; }
 .art2 { background-position: 50% 40%; }
 .art3 { background-position: 99.55% 31%; }
 .info { padding: 18px 21px 20px; display: flex; flex-direction: column; flex: 1; }

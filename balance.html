@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>余额每分钟都能查，为什么不该每分钟都提醒？ | 黄诚鑫</title>
+  <meta name="description" content="从一次余额变化看懂分级告警、状态切换与恢复通知。">
+  <link rel="canonical" href="https://liancheng2020.github.io/balance.html">
+  <meta property="og:image" content="https://liancheng2020.github.io/assets/mountains.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="index.html#home"><img src="assets/mark.svg" width="38" height="38" alt="">Liancheng</a>
+      <nav aria-label="主导航"><a href="index.html#home">首页</a><a href="index.html#projects">项目</a><a href="index.html#notes" aria-current="page">文章</a><a href="index.html#about">关于</a></nav>
+      <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg class="icon Moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="icon Sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    </div>
+  </header>
+  <main><article class="wrap">
+    <a class="back" href="index.html#notes"><svg class="icon ArrowLeft" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> 返回技术笔记</a>
+    <h1>余额每分钟都能查，为什么不该每分钟都提醒？</h1>
+    <small>开发者工具 · 2026-12-16</small>
+    <p>如果余额低于 10 元就发一次消息，一分钟查一次，开着工具去吃顿午饭，回来可能多出几十条一模一样的提醒。余额没变，真正变化的只是时间。</p>
+    <h2>提醒应该对应一次变化</h2>
+    <p>拿一组假设的数字来算。低于 10 元算提醒，低于 3 元算紧急。这里的阈值只是为了举例，并非插件默认配置。</p>
+    <pre><code>12 元   正常    建立基线
+ 8 元   提醒    第一次越线
+ 7 元   提醒    不重复发
+ 2 元   紧急    风险升级
+  ?     未知    查询失败
+20 元   正常    发送恢复通知</code></pre>
+    <p>六次查询里，真正需要打扰我的只有三次。第一次让我知道该充值了，第二次提醒我不能再拖，最后一次告诉我不必继续处理。</p>
+    <h2>查询失败，不能填零</h2>
+    <p>表里最容易写错的是问号。查不到余额时填零，会制造一次假告警；把它当成正常，又可能发出假的恢复通知。我的判断原则是：只有读到有效余额，才用它更新余额等级。查询是否健康，是另一个问题。</p>
+    <h2>通知失败又怎么算？</h2>
+    <p>再看一个边界情况：余额第一次降到 8 元，飞书通知却没发出去。下一轮读到 7 元，应该保持安静吗？如果只记上次查到的等级，程序就会误以为已经提醒过。</p>
+    <p>所以设计这类工具时，我会把“上次看到什么”和“上次成功通知了什么”分开考虑。测试时也会单独模拟消息渠道失败。可以从我的 <a href="https://github.com/liancheng2020/dsh-balance-sentinel">Balance Sentinel</a> 插件继续了解 DeepSeek 余额监控和飞书、钉钉通知。</p>
+    <p class="end">下一篇：<a href="delivery.html">消息发出后没收到回执，应该重试吗？</a></p>
+  </article></main>
+  <footer class="wrap"><span>© 2026 黄诚鑫</span><a href="https://github.com/liancheng2020">GitHub <svg class="icon ArrowUpRight" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="#home">回到顶部 ↑</a></footer>
+</body>
+</html>

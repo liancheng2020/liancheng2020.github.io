@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>从一个循环开始，读懂 Agent 怎么调用工具 | 黄诚鑫</title>
+  <meta name="description" content="读 learn-claude-code 时，我用一次检索来理解模型与程序的分工。">
+  <link rel="canonical" href="https://liancheng2020.github.io/agent-loop.html">
+  <meta property="og:image" content="https://liancheng2020.github.io/assets/mountains.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="index.html#home"><img src="assets/mark.svg" width="38" height="38" alt="">Liancheng</a>
+      <nav aria-label="主导航"><a href="index.html#home">首页</a><a href="index.html#projects">项目</a><a href="index.html#notes" aria-current="page">文章</a><a href="index.html#about">关于</a></nav>
+      <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg class="icon Moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="icon Sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    </div>
+  </header>
+  <main><article class="wrap">
+    <a class="back" href="index.html#notes"><svg class="icon ArrowLeft" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> 返回技术笔记</a>
+    <h1>从一个循环开始，读懂 Agent 怎么调用工具</h1>
+    <small>Agent · 2026-12-16</small>
+    <p>读 <a href="https://github.com/shareAI-lab/learn-claude-code">learn-claude-code</a> 时，我发现理解 Agent 最快的办法，是把“模型调用工具”这句话拆开。模型只说它想做什么。真正读取文件、运行命令、决定要不要放行的，是模型外面的程序。</p>
+    <h2>拿一个问题走一遍</h2>
+    <p>假设我问：“这个项目用什么命令跑测试？”模型不知道仓库里有什么，但程序告诉它可以使用一个只读工具，按文件名读取项目内容。</p>
+    <p>第一轮，模型请求读取 <code>package.json</code>。程序核对路径和权限后，读出文件，把结果连同这次调用的编号一起发回去。第二轮，模型看到测试脚本是 <code>vitest run</code>，可以告诉我脚本做了什么。要是还想确定该用哪个包管理器，它就得再查项目声明或锁文件。</p>
+    <h2>把角色分工写成伪代码</h2>
+    <pre><code>最多执行 4 轮：
+  回复 = 请求模型(对话记录, 可用工具)
+  记录模型回复
+  如果没有工具请求：返回回复
+  对每个工具请求：
+    校验工具名、权限和参数
+    执行工具，或说明拒绝原因
+    按请求编号写回结果
+达到上限：报告未完成</code></pre>
+    <p>这里的四轮只是示例。重要的是程序自己握着停止条件。否则一次文件不存在，模型就可能反复换个说法再试，直到把时间和费用都花完。</p>
+    <h2>再追问一句</h2>
+    <p>“那测试通过了吗？”仅凭读过脚本，答案只能是“不知道”。从找到命令到证明测试通过，还差一次经过授权的执行和结果检查。这也是我整理<a href="https://liancheng2020.github.io/learn-claude-code-notes-zh/">中文精读笔记</a>时最关注的边界：模型给出的结论，有哪一步操作作为依据？</p>
+    <p class="end">下一篇：<a href="balance.html">余额每分钟都能查，为什么不该每分钟都提醒？</a></p>
+  </article></main>
+  <footer class="wrap"><span>© 2026 黄诚鑫</span><a href="https://github.com/liancheng2020">GitHub <svg class="icon ArrowUpRight" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="#home">回到顶部 ↑</a></footer>
+</body>
+</html>

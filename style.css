@@ -6,7 +6,6 @@
   --line: #e2dfd9;
   --subtle: #efede8;
   --accent: #b34e29;
-  --stroke: #ce633b;
   --wave-base: #a69c91;
   --wave-mid: #d5a58b;
   --wave-accent: #d96f42;
@@ -19,7 +18,6 @@
   --line: #434341;
   --subtle: #343431;
   --accent: #f59f79;
-  --stroke: #f59f79;
   --wave-base: #85817b;
   --wave-mid: #c58d73;
   --wave-accent: #f59f79;
@@ -52,8 +50,6 @@ button .icon { width: 19px; height: 19px; }
 
 .hero { display: grid; grid-template-columns: 55% 45%; align-items: center; min-height: 328px; }
 .hero h1 { font: 600 46px/1.4 "Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif; }
-.hero h1 span { position: relative; }
-.hero h1 span::after { content: ""; position: absolute; left: -3%; bottom: -7px; width: 109%; height: 8px; border-top: 3px solid var(--stroke); border-radius: 50%; transform: rotate(-3deg); }
 .hero p { margin-top: 17px; font-size: 17px; color: var(--body); text-wrap: balance; }
 #wave { width: 100%; height: auto; pointer-events: none; }
 .actions { gap: 26px; margin-top: 23px; }

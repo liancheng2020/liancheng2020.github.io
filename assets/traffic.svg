@@ -1,0 +1,16 @@
+<svg viewBox="0 0 240 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    :root { color: #CF633A; --bg: #F9F8F6; --muted: #696762; }
+    @media (prefers-color-scheme: dark) {
+      :root { color: #F59F79; --bg: #242422; --muted: #C0BDB6; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .flow { animation: drift 4s linear infinite; }
+      @keyframes drift { to { stroke-dashoffset: -42; } }
+    }
+  </style>
+  <path d="M8 79H233M8 53H233M8 27H233" stroke="currentColor" opacity=".18" stroke-dasharray="2 3"/>
+  <path fill="currentColor" opacity=".10" d="M8 69L13 67L18 67L23 69L28 67L33 56L38 63L43 47L48 64L53 68L58 66L63 64L68 37L73 20L78 39L83 34L88 53L93 62L98 64L103 65L108 56L113 50L118 55L123 44L128 15L133 24L138 46L143 55L148 50L153 61L158 57L163 63L168 67L173 62L178 46L183 34L188 58L193 62L198 64L203 59L208 65L213 57L218 60L223 64L228 58L233 60V79H8Z"/>
+  <path stroke-width="2" stroke-linejoin="round" stroke="currentColor" d="M8 69L13 67L18 67L23 69L28 67L33 56L38 63L43 47L48 64L53 68L58 66L63 64L68 37L73 20L78 39L83 34L88 53L93 62L98 64L103 65L108 56L113 50L118 55L123 44L128 15L133 24L138 46L143 55L148 50L153 61L158 57L163 63L168 67L173 62L178 46L183 34L188 58L193 62L198 64L203 59L208 65L213 57L218 60L223 64L228 58L233 60"/>
+  <path d="M8 64l24 -3 12 -20 6 23 14 -6 18 1 12 -19 6 15 22 9 13 -7 10 -3 14 8 13 -3 10 -32 9 39 26 -9 16 4" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" class="flow"/>
+</svg>

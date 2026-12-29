@@ -1,0 +1,42 @@
+<svg viewBox="0 0 240 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    :root { color: #B75330; --bg: #F9F8F6; --muted: #696762; }
+    @media (prefers-color-scheme: dark) {
+      :root { color: #F59F79; --bg: #242422; --muted: #C0BDB6; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .flow { animation: drift 4s linear infinite; }
+      .pulse { animation: advance 6s infinite; }
+      @keyframes advance {
+        0%, 18% { transform: translateX(0); }
+        38%, 55% { transform: translateX(60px); }
+        74%, 94% { transform: translateX(121px); }
+        95%, 98% { opacity: 0; }
+      }
+      @keyframes drift { to { stroke-dashoffset: -42; } }
+    }
+  </style>
+  <g stroke="currentColor" stroke-width="1.4">
+  <path d="M28 42H210"/>
+  <path d="M150 55v10q0 9-9 9h-44q-8 0-8-9v-7m-4 5 4-5 4 5" stroke-dasharray="3 3" class="flow"/></g>
+  <rect x="14" y="27" width="30" height="30" rx="8" stroke="currentColor" fill="var(--bg)" stroke-width="1.4"/>
+  <g transform="translate(21,34)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 5h8"/>
+  <path d="M13 12h8"/>
+  <path d="M13 19h8"/>
+  <path d="m3 17 2 2 4-4"/>
+  <path d="m3 7 2 2 4-4"/></svg></g>
+  <rect x="74" y="27" width="30" height="30" rx="8" stroke="currentColor" fill="var(--bg)" stroke-width="1.4"/>
+  <g transform="translate(81,34)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m16 18 6-6-6-6"/>
+  <path d="m8 6-6 6 6 6"/></svg></g>
+  <rect x="135" y="27" width="30" height="30" rx="8" stroke="currentColor" fill="var(--bg)" stroke-width="1.4"/>
+  <g transform="translate(142,34)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/>
+  <path d="M6.453 15h11.094"/>
+  <path d="M8.5 2h7"/></svg></g>
+  <rect x="195" y="27" width="30" height="30" rx="8" stroke="currentColor" fill="var(--bg)" stroke-width="1.4"/>
+  <g transform="translate(202,34)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 6 9 17l-5-5"/></svg></g>
+  <circle r="3" cy="42" cx="59" fill="currentColor" class="pulse"/>
+</svg>

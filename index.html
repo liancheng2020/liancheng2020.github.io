@@ -3,20 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>liancheng | 全栈开发者</title>
+    <title>liancheng | AI 应用与开发者工具</title>
     <meta name="description" content="liancheng 的个人网站。记录 AI Agent、研发自动化和开发者工具的开源项目与技术实践。" />
     <link rel="canonical" href="https://liancheng2020.github.io/" />
-    <meta property="og:image" content="https://liancheng2020.github.io/assets/mountains.webp" />
-    <link rel="icon" href="assets/mark.svg" />
+    <meta property="og:image" content="https://liancheng2020.github.io/assets/cover.png" />
+    <link rel="icon" href="assets/mark.svg?v=2" />
     <link rel="stylesheet" href="style.css" />
     <script src="theme.js"></script>
+    <script defer src="wave.js"></script>
   </head>
   <body id="home">
     <header>
       <div class="wrap top">
-        <a class="brand" href="#home"><img src="assets/mark.svg" width="38" height="38" alt="" />liancheng</a>
+        <a class="brand" href="#home"><img src="assets/mark.svg?v=2" width="44" height="44" alt="" />liancheng</a>
         <nav aria-label="主导航">
-          <a href="#home" aria-current="page">首页</a><a href="#projects">项目</a><a href="#notes">文章</a><a href="#about">关于</a>
+          <a href="#projects">项目</a><a href="#notes">笔记</a><a href="#about">关于</a>
         </nav>
         <button id="theme" aria-label="切换深浅主题" title="切换深浅主题">
           <svg class="icon Moon" aria-hidden="true" viewBox="0 0 24 24">
@@ -35,144 +36,88 @@
         </button>
       </div>
     </header>
-    <main>
+    <main class="wrap">
       <section class="hero" aria-labelledby="hello">
-        <div class="land"></div>
-        <div class="wrap intro">
-          <h1 id="hello">你好，我是 <bdi style="white-space: nowrap">liancheng</bdi></h1>
-          <p>一名在上海的全栈开发者，专注于 AI Agent 和研发自动化。<br />这里记录我的开源项目、技术实践和思考。</p>
+        <div class="intro">
+          <h1 id="hello">做自己<span>每天</span>都用的工具。</h1>
+          <p>7 年前端经验，现居上海。做 AI 应用和开发者工具。</p>
           <div class="actions">
-            <a class="primary" href="#projects"
-              >查看项目
-              <svg class="icon ArrowDown" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M12 5v14" />
-                <path d="m19 12-7 7-7-7" /></svg
-            ></a>
-            <a href="https://github.com/liancheng2020"
-              >GitHub
-              <svg class="icon ArrowUpRight" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M7 7h10v10" />
-                <path d="M7 17 17 7" /></svg
-            ></a>
+            <a href="https://github.com/liancheng2020">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+            <a href="#notes">读技术笔记 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m7-7-7 7-7-7"/></svg></a>
           </div>
         </div>
+        <canvas id="wave" width="900" height="450" aria-hidden="true"></canvas>
       </section>
-      <section class="wrap block" id="projects">
+
+      <section id="projects">
         <div class="title">
           <h2>精选项目</h2>
-          <a href="https://github.com/liancheng2020?tab=repositories"
-            >全部项目
-            <svg class="icon ArrowUpRight" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M7 7h10v10" />
-              <path d="M7 17 17 7" /></svg
-          ></a>
+          <a href="https://github.com/liancheng2020?tab=repositories">全部项目 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
         </div>
-        <div class="grid">
-          <a class="project" href="https://github.com/liancheng2020/feedrelay">
-            <div class="art art1"></div>
-            <div class="info">
-              <h3>
-                FeedRelay
-                <svg class="icon ArrowUpRight" aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M7 7h10v10" />
-                  <path d="M7 17 17 7" />
-                </svg>
-              </h3>
-              <p>订阅 YouTube、RSS 和邮件，把 AI 生成的摘要送到微信或飞书。</p>
-              <div class="tags"><span>Vue 3</span><span>Node.js</span></div>
-            </div>
-          </a>
-          <a class="project" href="https://github.com/liancheng2020/dsh-aihot-radar">
-            <div class="art art2"></div>
-            <div class="info">
-              <h3>
-                AIHOT Radar
-                <svg class="icon ArrowUpRight" aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M7 7h10v10" />
-                  <path d="M7 17 17 7" />
-                </svg>
-              </h3>
-              <p>在 DeepSeek Harness 中查阅 AI 资讯，跟踪常用 AI 工具的额度重置。</p>
-              <div class="tags"><span>DSH 插件</span><span>AI 资讯</span></div>
-            </div>
-          </a>
-          <a class="project" href="https://github.com/liancheng2020/dsh-balance-sentinel">
-            <div class="art art3"></div>
-            <div class="info">
-              <h3>
-                Balance Sentinel
-                <svg class="icon ArrowUpRight" aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M7 7h10v10" />
-                  <path d="M7 17 17 7" />
-                </svg>
-              </h3>
-              <p>监控 DeepSeek API 余额，通过飞书或钉钉接收分级预警和恢复通知。</p>
-              <div class="tags"><span>DSH 插件</span><span>余额监控</span></div>
-            </div>
-          </a>
-        </div>
+        <a class="project" href="https://github.com/liancheng2020/soloforge">
+          <img class="logo" src="assets/soloforge.svg" width="48" height="48" alt="">
+          <div class="info">
+            <h3>SoloForge <small>多 Agent 研发工作台</small></h3>
+            <p>代码返工后，沿用原来的验收标准全量重测，再由新会话独立审查。</p>
+            <div class="tech">TypeScript · Node.js · SQLite</div>
+          </div>
+          <img class="diagram" src="assets/review.svg" width="205" height="79" alt="">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg>
+        </a>
+        <a class="project" href="https://github.com/liancheng2020/feedrelay">
+          <img class="logo feedrelay" src="assets/feedrelay.svg" width="48" height="48" alt="">
+          <div class="info">
+            <h3>FeedRelay <small>个人 AI 资讯助手</small></h3>
+            <p>把邮件、RSS 和视频整理成摘要。推送超时先核查回执，避免重复发送。</p>
+            <div class="tech">Vue 3 · Node.js · DeepSeek</div>
+          </div>
+          <img class="diagram" src="assets/relay.svg" width="205" height="79" alt="">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg>
+        </a>
+        <a class="project" href="https://github.com/liancheng2020/throne-monitor">
+          <img class="logo" src="assets/throne-monitor.svg" width="48" height="48" alt="">
+          <div class="info">
+            <h3>Throne Monitor <small>macOS 菜单栏工具</small></h3>
+            <p>从网卡读取全机网速，用 SQLite 只读快照统计代理用量，排除直连。</p>
+            <div class="tech">Swift · SwiftUI · AppKit</div>
+          </div>
+          <img class="diagram" src="assets/traffic.svg" width="205" height="79" alt="">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg>
+        </a>
       </section>
-      <section class="wrap block" id="notes">
+
+      <section id="notes">
         <div class="title">
           <h2>技术笔记</h2>
-          <a href="https://liancheng2020.github.io/learn-claude-code-notes-zh/"
-            >Claude Code 精读笔记
-            <svg class="icon ArrowUpRight" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M7 7h10v10" />
-              <path d="M7 17 17 7" /></svg
-          ></a>
+          <a href="https://liancheng2020.github.io/learn-claude-code-notes-zh/">Claude Code 精读 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
         </div>
-        <a class="row" href="delivery.html"
-          ><div>
-            <h3>消息发出后没收到回执，应该重试吗？</h3>
-            <p>在 FeedRelay 里处理发送超时、明确失败和重复投递。</p>
-          </div>
-          <small>FeedRelay</small
-          ><svg class="icon ArrowRight" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" /></svg
-        ></a>
-        <a class="row" href="agent-loop.html"
-          ><div>
-            <h3>从一个循环开始，读懂 Agent 怎么调用工具</h3>
-            <p>读 learn-claude-code 时，我用一次检索来理解模型与程序的分工。</p>
-          </div>
-          <small>Agent</small
-          ><svg class="icon ArrowRight" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" /></svg
-        ></a>
-        <a class="row" href="balance.html"
-          ><div>
-            <h3>余额每分钟都能查，为什么不该每分钟都提醒？</h3>
-            <p>从一次余额变化看懂分级告警、状态切换与恢复通知。</p>
-          </div>
-          <small>开发者工具</small
-          ><svg class="icon ArrowRight" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" /></svg
-        ></a>
+        <a class="row" href="delivery.html">
+          <small>FeedRelay</small>
+          <h3>推送超时了，为什么我没直接重发</h3>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg>
+        </a>
+        <a class="row" href="agent-loop.html">
+          <small>Agent</small>
+          <h3>模型说要读文件，谁来执行？</h3>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg>
+        </a>
+        <a class="row" href="balance.html">
+          <small>开发者工具</small>
+          <h3>余额没变，就别再发提醒了</h3>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg>
+        </a>
       </section>
-      <section class="wrap block" id="about">
+
+      <section id="about">
         <h2>关于我</h2>
-        <p>我是 liancheng，从前端开发起步，做过小程序、数据看板和企业后台。现在我用 Vue、Node.js 和 Python 把日常工作中反复遇到的问题做成工具。</p>
-        <p>
-          最近我在探索一个问题：把代码交给 Agent 修改后，怎样让程序独立验证结果，让人能放心地决定是否接受？我也把学习过程写成了<a
-            href="https://github.com/liancheng2020/learn-claude-code-notes-zh"
-            >中文精读笔记</a
-          >。
-        </p>
-        <p>有项目想法或使用反馈，欢迎在 <a href="https://github.com/liancheng2020">GitHub</a> 上找我，在对应项目里提 Issue。</p>
+        <p>做过小程序、数据看板和企业后台。现在我更关心：Agent 改完代码，谁来验证结果？</p>
+        <p>我把读源码时做的<a href="https://github.com/liancheng2020/learn-claude-code-notes-zh">中文笔记</a>放在了 GitHub。工具用起来不顺手，欢迎到对应仓库提 Issue。</p>
       </section>
     </main>
     <footer class="wrap">
-      <span>© 2026 liancheng</span
-      ><a href="https://github.com/liancheng2020"
-        >GitHub
-        <svg class="icon ArrowUpRight" aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M7 7h10v10" />
-          <path d="M7 17 17 7" /></svg></a
-      ><a href="#home">回到顶部 ↑</a>
+      <span>© 2026 liancheng</span>
+      <a href="https://github.com/liancheng2020">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+      <a href="#home">回到顶部 ↑</a>
     </footer>
   </body>
 </html>

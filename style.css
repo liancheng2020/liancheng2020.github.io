@@ -7,7 +7,9 @@
   --subtle: #efede8;
   --accent: #b34e29;
   --stroke: #ce633b;
-  --wave: #cf5221;
+  --wave-base: #a69c91;
+  --wave-mid: #d5a58b;
+  --wave-accent: #d96f42;
 }
 [data-theme=dark] {
   color-scheme: dark;
@@ -18,7 +20,9 @@
   --subtle: #343431;
   --accent: #f59f79;
   --stroke: #f59f79;
-  --wave: #ffad87;
+  --wave-base: #85817b;
+  --wave-mid: #c58d73;
+  --wave-accent: #f59f79;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
@@ -62,7 +66,6 @@ button .icon { width: 19px; height: 19px; }
 .title a,footer,.back { font-size: 14px; color: var(--body); gap: 5px; }
 .project { display: grid; grid-template-columns: 48px 1fr 205px 24px; align-items: center; gap: 22px; padding: 26px 0; }
 .logo { align-self: start; margin-top: 4px; }
-[data-theme=dark] .feedrelay { border-radius: 19%; outline: 1px solid #ffffff35; }
 .diagram { width: 100%; height: auto; }
 .info h3 { gap: 14px; font: bold 23px/1.3 Georgia,serif; }
 .info small { font-family: -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }

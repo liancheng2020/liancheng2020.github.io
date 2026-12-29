@@ -1,25 +1,30 @@
 <svg viewBox="0 0 240 92" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    :root { color: #387B70; --bg: #F9F8F6; --muted: #696762; }
+    :root { color: #C96A43; --bg: #F9F8F6; --line: #D88A66; --hub: #D9784E; --output: #C65F36; --star: #FFFAF5; }
     @media (prefers-color-scheme: dark) {
-      :root { color: #82C7B9; --bg: #242422; --muted: #C0BDB6; }
+      :root { color: #F59F79; --bg: #242422; --line: #DCA083; --hub: #E99069; --output: #F59F79; --star: #292723; }
     }
     @media (prefers-reduced-motion: no-preference) {
       .flow { animation: drift 4s linear infinite; }
       @keyframes drift { to { stroke-dashoffset: -42; } }
     }
   </style>
-  <g stroke="currentColor" stroke-width="1.4">
-  <path d="M24 15H42C76 15 66 46 103 46H206 M24 46H100 M24 77H42C76 77 66 46 103 46" />
-  <path d="M154 46C181 46 174 22 206 22M154 46C181 46 174 70 206 70" stroke-dasharray="4 3" class="flow"/>
-  <circle cx="23" cy="15" r="5" fill="var(--bg)"/>
-  <circle cx="209" cy="22" r="4" fill="currentColor"/>
-  <circle cx="23" cy="46" r="5" fill="var(--bg)"/>
-  <circle cx="209" cy="46" r="4" fill="currentColor"/>
-  <circle cx="23" cy="77" r="5" fill="var(--bg)"/>
-  <circle cx="209" cy="70" r="4" fill="currentColor"/></g>
-  <rect x="103" y="29" width="34" height="34" rx="10" fill="currentColor" transform="rotate(45 120 46)"/>
-  <g transform="translate(110 36)" color="var(--bg)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="var(--line)" stroke-width="1.4">
+    <path d="M24 15H42C76 15 66 46 103 46H206 M24 46H100 M24 77H42C76 77 66 46 103 46"/>
+    <path d="M154 46C181 46 174 22 206 22M154 46C181 46 174 70 206 70" stroke-dasharray="4 3" class="flow"/>
+  </g>
+  <g fill="var(--bg)" stroke="currentColor" stroke-width="1.4">
+    <circle cx="23" cy="15" r="5"/>
+    <circle cx="23" cy="46" r="5"/>
+    <circle cx="23" cy="77" r="5"/>
+  </g>
+  <g fill="var(--output)">
+    <circle cx="209" cy="22" r="4.7"/>
+    <circle cx="209" cy="46" r="4.7"/>
+    <circle cx="209" cy="70" r="4.7"/>
+  </g>
+  <rect x="103" y="29" width="34" height="34" rx="10" fill="var(--hub)" transform="rotate(45 120 46)"/>
+  <g transform="translate(110 36)" color="var(--star)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
   <path d="M20 2v4"/>
   <path d="M22 4h-4"/>
